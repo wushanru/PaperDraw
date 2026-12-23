@@ -94,16 +94,24 @@ def table(source, pdf):
     with tempfile.TemporaryDirectory() as tmp:
         root = shutil.copytree(studio / conf["manuscript"], pathlib.Path(tmp) / "paper")
         preamble = (root / conf.get("main", "main.tex")).read_text().split(r"\begin{document}")[0]
-        (root / "picture.tex").write_text(preamble + rf"""
+        body = source.read_text()
+        paper = "".join(re.sub(r"(\\.)|%.*", r"\1", p.read_text(errors="replace")) for p in root.rglob("*.tex"))
+        cited = re.findall(r"\\bibliographystyle\s*\{[^}]*\}|\\bibliography\s*\{[^}]*\}", paper) if re.search(r"\\cite", body) else []
+        for sources in dict.fromkeys(("\n".join(dict.fromkeys(cited)), "")):      # with the paper's bibliography in a box that is not printed, so that citations resolve; else without
+            (root / "picture.tex").write_text(preamble + rf"""
 \begin{{document}}
 \hoffset=-1in \voffset=-1in
+\setbox2=\vbox{{\hsize={conf['width']}pt {sources}}}
 \setbox0=\vbox{{\hsize={conf['width']}pt \linewidth=\hsize \columnwidth=\hsize \centering
-{source.read_text()}
+{body}
 \par}}
 \shipout\vbox{{\special{{papersize=\the\wd0,\the\dimexpr\ht0+\dp0\relax}}\box0}}
 \csname @@end\endcsname
 """)
-        r = latex("picture.tex", root, "-xelatex")
+            (root / "picture.pdf").unlink(missing_ok=True)
+            r = latex("picture.tex", root, "-xelatex")
+            if not r.returncode:
+                break
         if not (root / "picture.pdf").exists():
             raise SystemExit(f"LaTeX: {(r.stderr or r.stdout)[-1500:]}")
         shutil.copyfile(root / "picture.pdf", pdf)
@@ -120,11 +128,11 @@ def print_page(source, pdf=None, fonts=None, scale=3):
     else:
         t = source.read_text(); css = faces(*([FONTS, pathlib.Path(fonts).resolve()] if fonts else fonts_of(source)))[0]
         t = re.sub(r"(<head[^>]*>)", lambda m: m.group(1) + css, t, count=1) if "<head" in t else css + t
-        tmp = source.with_name("." + source.stem + ".print.html"); tmp.write_text(t)
+        tmp = source.with_name(f".{source.stem}.{os.getpid()}.print.html"); tmp.write_text(t)
         try:
             chrome(tmp, pdf)
         finally:
-            tmp.unlink()
+            tmp.unlink(missing_ok=True)
     with pymupdf.open(pdf) as d:
         r, pages = d[0].rect, len(d)
         d[0].get_pixmap(matrix=pymupdf.Matrix(scale, scale)).save(pdf.with_suffix(".png"))

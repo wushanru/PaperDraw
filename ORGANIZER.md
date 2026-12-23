@@ -65,12 +65,18 @@ A pick or an installation is not acceptance. Record `accepted` only with the aut
 
 ## Procedure
 
+**"Figure 1"** in this file means the core figure of the paper, which presents the work as a whole, whatever its number. An opening example that precedes it is an explanatory figure and is
+drawn with the other displays.
+
+**Figure 1 comes first.** The other figures take their colours and typefaces from it, so its design and its colours are settled before any of them is planned. If the author keeps the Figure 1 the
+paper has, it counts as settled, and the plan follows the preparation directly. If the author asks for a single display, the plan covers this display alone.
+
 ### 1. Prepare
 
 Give a helper one brief, with the paths filled in:
 
-> Read "A studio" in HARNESS/ORGANIZER.md. Measure the text width and the column width in a compiled copy of the paper. Create the studio of Figure 1 in `figures/fig1/`. List the displays of the main text in `figures/README.md`, with
-> kind, size, place and state. Prepare no examples, no checks and no other studio. Answer in five lines.
+> Read "A studio" in HARNESS/ORGANIZER.md. Measure the text width and the column width in a compiled copy of the paper. Create the studio of Figure 1 in `figures/fig1/`; its `records` hold facts and data only. List the
+> displays of the main text in `figures/README.md`, with kind, size, place and state. Prepare no examples, no checks and no other studio. Answer in five lines.
 
 ```bash
 $PY scripts/ask.py work $P/figures/jobs/prepare $P/figures/jobs/prepare.md --write $P/figures
@@ -84,13 +90,16 @@ The answer is `prepare-1.md` beside the brief. The same command with the next br
 $PY scripts/round.py draw $S 4
 ```
 
-Each artist receives a reference figure as its main reference; if the pool holds several, the script assigns them in turn. The artists of Figure 1 read the complete body of the paper; the scripts withhold the appendix, and you do not supply it. If an existing Figure 1
-is to be redrawn, `draw $S 4 --carry FOLDER` lets two of the four carry on the existing picture; FOLDER holds its `picture.png` and source.
+Each artist receives a reference figure as its main reference and starts from another pair of colours; the script assigns both. The artists of Figure 1 read the complete body of the paper and decide what it shows; the scripts withhold the
+appendix, and you do not supply it.
+
+An existing Figure 1 that is to be redrawn takes four new artists as well. An artist carries on the existing picture only if the author asks to keep it: `draw $S 1 --from original`, see "The original" in step 5.
 
 ### 3. Show
 
-`round.py draw` prints a line as soon as one artist has finished. Show that picture, `$S/shown/1-4/N/picture.png`, with its number and one sentence on what it shows, taken from `$S/N/note-1.md`, and wait for the next line. When all are finished, show
-`sheet.png` and ask which one to continue with. Do not say which one looks best: the author judges that.
+`round.py draw` prints a line as soon as one artist has finished. Show that picture, `$S/shown/1-4/N/picture.png`, with its number and one sentence on what it shows, taken from `$S/N/note-1.md`, and wait for the next line. Every picture appears as an
+image in the conversation itself. Where your program cannot display images, open the PNG on the author's screen. When all are finished, show `sheet.png` and ask which one to continue with. Do not say which one looks best: the
+author judges that.
 
 ```bash
 $PY scripts/onpage.py $S $S/shown/1-4/3/picture.pdf $S/shown/1-4/page-3.png               # a picture on its page
@@ -99,7 +108,9 @@ $PY scripts/sheet.py grid $S/shown/compare.png 3=$S/3/picture.png 5=$S/5/picture
 
 ### 4. Plan the displays
 
-As soon as Figure 1 is picked, the experiment figures and tables of the main text are planned as one set, before any of them is drawn. Give a helper this brief:
+Commission the plan once the design and the colours of Figure 1 are settled: the author has chosen a version and asks for no further change to either. Small corrections of Figure 1 can continue beside
+the plan. All other figures and tables of the main text are then planned as one set, before any of them is drawn. The plan gives each display its kind, one conclusion, its data, a span, a proposed height and a place. Give a
+helper this brief:
 
 > Read HARNESS/roles/planner.md and carry it out completely for the paper in PAPER. The picked Figure 1 is PICTURE.
 
@@ -109,7 +120,9 @@ $PY scripts/ask.py work $P/figures/jobs/plan $P/figures/jobs/plan.md --write $P/
 
 The answer lists the studios to be drawn. The plan needs no approval by the author. Start all displays at once:
 
-- **An experiment figure or a table of the main text** takes two artists, `draw $S 2`, or four if the author wants more choice. The script assigns the two planned forms. Experiment figures have no reference figures: their artists design freely.
+- **An experiment figure or a table of the main text** takes two artists, `draw $S 2`. The script gives each of them one of the two planned forms to start from. Experiment figures have no reference figures: their artists design freely.
+- **An explanatory figure of the main text** takes two artists as well. It follows the requirements and the reference figures of Figure 1.
+- More artists are commissioned if the author wants more choice.
 - **A display of the appendix** takes one artist. See step 8.
 
 The scripts give every artist the plan. Add no design, no chart type and no description of content to a brief, to `what` or to `author.md`.
@@ -120,7 +133,7 @@ draw again. If the author rejects only the execution, draw again without a new p
 ### 5. Refine
 
 Append the author's words to `$S/author.md` in precise English, with the date and the picture they refer to. Change nothing in their meaning and add nothing. Artists who begin or take over read this file. An artist who continues does not, so write the new words
-also into a file for `say`. Copy a screenshot or another picture the words refer to into `$S/given/` and name it in the words.
+also into a file for `say`. Words that concern the whole paper, such as its colours or typefaces, go into `figures/author.md`, which every artist and the planner receive. Copy a screenshot or another picture the words refer to into `$S/given/` and name it in the words.
 
 - **A specific request:** the picture's own artist carries it out.
 
@@ -128,6 +141,7 @@ also into a file for `say`. Copy a screenshot or another picture the words refer
   $PY scripts/artist.py say $S 3 --words FILE
   ```
 
+- **Small adjustments, or a display that the author calls fine:** only the picture's own artist continues, with `say`, and changes nothing beyond the author's words. No new versions are drawn.
 - **A picked direction that should become better overall:** its artist continues, and three others take it over in parallel. Start both commands at once and show all four pictures. The script gives each of the three an emphasis of its own.
 
   ```bash
@@ -135,7 +149,7 @@ also into a file for `say`. Copy a screenshot or another picture the words refer
   $PY scripts/round.py draw $S 3 --from $S/shown/1-4/3
   ```
 
-- **The colours are rejected:** four artists design four different colour schemes for the same picture.
+- **The colours are rejected:** four artists design four different colour schemes for the same picture. Content and arrangement stay. The script starts each from a pair of colours that this display has not had yet.
 
   ```bash
   $PY scripts/round.py draw $S 4 --from 3 --colours
@@ -143,6 +157,12 @@ also into a file for `say`. Copy a screenshot or another picture the words refer
 
 - **No specific wish:** `artist.py propose $S 3` returns up to six refinements for the author to choose from.
 - **An earlier state:** `say … --back 2` first restores state 2. The states stand in `$S/3/states/`, and `say` prints the number of each new one.
+- **The original:** this is the version in `$S/original/`, which stood in the paper before the first redraw. One artist takes it over with the author's words.
+
+  ```bash
+  $PY scripts/round.py draw $S 1 --from original --keep "everything that the author's words do not ask to change"
+  ```
+
 - **Still dissatisfied after a round of refinement:** further polishing does not help. Have the plan of this display revised with the author's words and draw it anew.
 - **All rejected, or a new direction wanted:** record the words, have the plan revised if they concern content, chart type or span, and draw again with new artists.
 
@@ -205,7 +225,7 @@ Side results that support no statement are omitted. Results and limitations that
 
 | key | meaning |
 |---|---|
-| `kind` | `first-figure`, `experiment` or `table` |
+| `kind` | `first-figure` for the core figure, `explanatory` for a figure that explains a method, a mechanism or an example, `experiment` for a figure of data, or `table` |
 | `what` | one short line that names the display; conclusion, data and forms stand in the plan |
 | `width`, `height` | in points; the width of one column or of both, as measured with `\the\columnwidth` and `\the\textwidth`; the height a proposal that the artist may depart from |
 | `manuscript` | the folder of the LaTeX source |
@@ -213,14 +233,14 @@ Side results that support no statement are omitted. Results and limitations that
 | `slot` | the PDF of the figure in the manuscript; tables have none |
 | `before` | file and exact words before which a new display stands; removed after the installation |
 | `end` | optional: the last words of the body, so that `onpage.py` reports the page on which it ends |
-| `records` | the data files of the display, each with a description; for Figure 1 only material the author has provided |
+| `records` | the data files of the display, each with a description; for Figure 1 only facts and data, never a plan or a single example |
 | `look`, `typefaces` | PNG of the picked Figure 1, and a list of its typefaces; for all other figures, not for tables |
 | `fonts` | optional: a folder with font files for `typefaces` |
 | `main` | optional: the main file, if it is not `main.tex` |
 | `appendix` | `true` for every display of the appendix |
 
-Beside it stand `author.md`, `given/` with pictures that belong to the author's words, `runs.tsv` (time and tokens), `shown/`, and one numbered folder for each artist with its letters, its answers and `states/`. `display-plan.md` stands in `figures/` and serves
-all studios.
+Beside it stand `author.md`, `given/` with pictures that belong to the author's words, `runs.tsv` (time and tokens), `shown/`, and one numbered folder for each artist with its letters, its answers and `states/`. If the display already stands in the paper when
+the studio is created, `original/` receives that version once, as `picture.pdf`, `picture.png`, its source and `caption.tex`; it is never changed. `display-plan.md` and `author.md` for the whole paper stand in `figures/` and serve all studios.
 
 ## Standing rules
 
@@ -235,6 +255,7 @@ all studios.
 - Delaying the first pictures with preparation, example searches or reviews.
 - Converting a remark of the author into a rule or a number, which an artist then fulfils mechanically.
 - Deciding the content or the chart type of a figure in a brief.
+- Drawing the other displays while the design or the colours of Figure 1 are still open.
 - Drawing the figures of a paper one by one without the plan, so that forms and results repeat.
-- Starting new designs although the author likes one, or refining an old one although the author wants a new direction.
+- Starting new designs although the author likes one or asks for small adjustments, or refining an old one although the author wants a new direction.
 - Recommending a version. Authors want to see, not to be steered.

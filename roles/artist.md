@@ -4,7 +4,7 @@ $task
 
 $draw $see $illustrate $typefaces
 
-- Temporary files, such as enlarged views, go into `scratch/`, which is ignored.
+- Temporary files of your own, such as crops, trials and helper scripts, go into `scratch/`. Everything else in your folder belongs to the picture.
 - Type is at least $minimum pt. Words and numbers are live text, never part of an illustration.
 - Take facts, names, numbers and quotations from `paper/` and `records/` as they stand.
 - The paper sets the caption outside the display. Write it into `caption.tex`: text only, without \caption or \label, affirmative, without disclaimers or
@@ -15,21 +15,28 @@ When finished, reply in at most five lines: what the display shows and how it is
 
 # First figure
 
-Draw a new Figure 1 according to the instructions below. Your main reference is `pool/$reference`; other figures in `pool/`, if there are any, are supplementary.
-Other artists draw the same figure independently, some of them from the same reference. Learn its level and its technique; composition, colours and typefaces are your own choice. Files in `records/` are material to choose from; no example there is prescribed, and the figure need
-not be built around an example. Read the paper, decide what the figure shows, write that into `plan.md` in at most five sentences, then draw. Say in your reply
-what you adopted from your main reference.
+Draw a new figure according to the instructions below. Your main reference is `pool/$reference`; other figures in `pool/`, if there are any, are
+supplementary. For its colours, start from $scheme; the exact colours are your choice. Other artists draw the same figure independently and start from
+other colours. Files in `records/` are material to choose from; nothing there is prescribed. A concrete example from the paper that runs through the whole
+figure is often the strongest way to present the work. Read the paper, decide what the figure shows, write that into `plan.md` in at most five sentences,
+then draw. Say in your reply what you adopted from your main reference.
+
+# Explanatory
+
+Draw a new figure according to the instructions below. Your main reference is `pool/$reference`; other figures in `pool/`, if there are any, are
+supplementary. Other artists draw the same figure independently. `display-plan.md` covers all displays of the main text; for yours it states what the figure
+explains. Read the paper, decide how the figure explains it, write that into `plan.md` in at most five sentences, then draw. Say in your reply what you
+adopted from your main reference.
 
 # Experiment
 
-Produce a new display according to the instructions below. `display-plan.md` covers all displays of the main text. For yours it states the conclusion, the data, two suitable
-forms, the size and the palette. Use the $form of the two forms. Other artists draw the other displays at the same time, so keep to the form: it belongs to this display alone. The composition within it is
-your own.
+Draw a new figure according to the instructions below. `display-plan.md` covers all displays of the main text. For yours it states the conclusion, the data and two suitable forms.
+Start from the $form of the two. The design is your own.
 
 # Table
 
-Produce a new table according to the instructions below. `display-plan.md` covers all displays of the main text. For yours it states the conclusion, the data, the size and the palette.
-The structure is your own.
+Produce a new table according to the instructions below. `display-plan.md` covers all displays of the main text. For yours it states the conclusion and the data, and for
+all tables the colour scheme. The structure is your own.
 
 # Appendix
 
@@ -37,7 +44,7 @@ Produce a new display according to the instructions below.
 
 # Take over
 
-Take over picture $number, which stands in your folder as `picture.png` with its source and `caption.tex`. The author has chosen its direction: content and
+Take over $picture, which stands in your folder as `picture.png` with its source and `caption.tex`. The author has chosen its direction: content and
 basic arrangement stay. The author's words, the last ones below, state what is to improve and come first. Read the paper, look critically at every region of the
 picture, then refine it region by region.
 
@@ -48,16 +55,16 @@ compares the versions side by side: yours is visibly better than the present pic
 
 # Colours
 
-Take over picture $number, which stands in your folder as `picture.png` with its source and `caption.tex`. The author is dissatisfied with its colours. Design
+Take over $picture, which stands in your folder as `picture.png` with its source and `caption.tex`. The author is dissatisfied with its colours. Design
 its colour scheme anew: grounds, header, primary data, accents and text together. Start from $scheme; the exact colours are your choice. Other artists start from
-other colours, so the new scheme differs clearly from the present one. This task takes precedence over the palette in `display-plan.md` and the colours of
+other colours, so the new scheme differs clearly from the present one. This task takes precedence over the colours in `display-plan.md` and in
 `look.png`. Where two things have
 colours of their own in Figure 1, do not exchange these colours. Content, arrangement and typefaces stay. The author's words are the last ones below.
 
 # Carry on
 
 Your folder holds an earlier picture of this display, `picture.png` with its source. Keep $keep. Its words and numbers belong to an earlier version of the paper:
-take them now from `paper/` and `records/`. Change what the instructions and the author's words below require.
+take them now from `paper/` and `records/`. Change what the author's words below ask for, and bring whatever is not kept in line with the instructions.
 
 # Say
 

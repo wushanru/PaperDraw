@@ -85,20 +85,22 @@ def turn(family, text, folder, short=False, **options):
 def check(family):
     """Two short turns that use everything an artist needs."""
     from PIL import Image, ImageDraw
-    command = f"{sys.executable} {HOME / 'scripts' / 'printpage.py'}"
     with tempfile.TemporaryDirectory(prefix="interface-") as tmp:
-        hold = pathlib.Path(tmp).resolve()
+        root = pathlib.Path(tmp).resolve(); hold = root / "figure"
+        hold.mkdir(); (root / ".git").mkdir(); (root / "AGENTS.md").write_text("Instructions of a paper's repository.\n")      # they must not disturb an artist
         im = Image.new("RGB", (400, 200), "white"); ImageDraw.Draw(im).ellipse((100, 20, 260, 180), fill=(200, 30, 30)); im.save(hold / "shape.png")
         (hold / "page.html").write_text("<style>@page{size:200pt 60pt;margin:0}</style><p>Hello")
         task = "Remember the word juniper. Open shape.png with your tool for viewing images and write its shape and its colour in two words into seen.txt."
         if FAMILIES[family].PRINTS:
-            task += f" Then run `{command} page.html`."
-        first = turn(family, task + " Answer with the word done.", hold, write=[hold], read=[HOME], commands=[command], effort="low")
+            (hold / "own.py").write_text("print(6 * 7)\n")
+            task += f" Then run `{PYTHON} {HOME / 'scripts' / 'printpage.py'} page.html`, run `{PYTHON} own.py` and write the number it prints into own.txt."
+        first = turn(family, task + " Answer with the word done.", hold, write=[hold], read=[HOME], commands=[PYTHON], effort="low")
         again = turn(family, "Which word were you to remember? Answer with the word alone.", hold, session=first["session"], write=[hold], read=[HOME], effort="low")
         seen = (hold / "seen.txt").read_text().lower() if (hold / "seen.txt").exists() else ""
         found = {"writes": bool(seen), "sees": "red" in seen and any(s in seen for s in ("circle", "ellipse", "oval", "disc")), "continues": "juniper" in again["text"].lower()}
         if FAMILIES[family].PRINTS:
             found["prints"] = (hold / "page.pdf").exists()
+            found["runs scripts"] = (hold / "own.txt").exists() and "42" in (hold / "own.txt").read_text()
     print(f"{family}: " + ", ".join(f"{k} {'yes' if v else 'NO'}" for k, v in found.items()))
     return all(found.values())
 

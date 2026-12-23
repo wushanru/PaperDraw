@@ -1,65 +1,40 @@
 # Experiment figures: instructions
 
-**Task.** Draw one experiment figure of the main text. Visual quality is the highest priority. Read the complete body of the paper in `paper/`, consult
-the appendix as needed, and draw the conclusion that `display-plan.md` assigns to this figure. Every value comes from the supplied data. Values are not
-altered, estimated or invented.
+**Task.** Draw one experiment figure of the main text. Visual quality is the highest priority. Read the complete body of the paper in `paper/` and consult
+the appendix as needed. `display-plan.md` states the conclusion of this figure and its data. Every value comes from the supplied data; values are not
+altered, estimated or invented. Examples shown in the figure come from the supplied data as well and are clear, convincing and beyond dispute. No
+reference figures are supplied: the design is your own.
 
 ## Visual requirements
 
-1. **Prominent conclusion.** The most important comparison is the most prominent element. The remaining data are kept complete and recede
-   accordingly.
-2. **Rich content.** The composition is compact, with no conspicuous blank areas. Richness comes from the data: show the individual cases, models,
-   settings or runs behind a result together with their totals and means, not the totals alone. Several levels can be read in one drawing, for example
-   groups, individuals, values and ranks. Where space remains, use it for further detail of the same data or make the composition tighter. Decoration,
-   repeated small plots and accumulated text do not count as richness.
-3. **Integrated composition.** One figure develops one conclusion. Its parts share alignment lines, axes and legends. An assembly of many small
-   panels is not acceptable, and neither is a row of unrelated parts.
-4. **Sophisticated colour.** Use the palette in `display-plan.md`. Deep tones carry the primary data, and continuous gradients with many steps express
-   magnitude and order. At least two groups of colour contrast with each other; a figure in a single hue looks plain. Pale tints serve as grounds and never
-   as the main colours. All parts of the figure, above and below, left and right, form one harmonious range.
-5. **Visual layers.** Grounds, primary data, secondary data and annotations are clearly distinct in tone and weight. Quiet grounds and fine rules
-   gather what belongs together, so that the structure is visible before anything is read. Elements of equal weight throughout look unfinished.
-6. **Compact height.** A figure across both columns is preferably low in relation to its width; a figure in one column is not taller than its content needs. This is a
-   preference and not a limit. The composition decides, and a design that gains from more height may take it. Never save height through smaller type.
-7. **Refined typography.** The typefaces are those of Figure 1. If Figure 1 is not settled, choose from the typefaces recommended for Figure 1.
+1. **Clear order.** The figure is calm and orderly, and its conclusion is seen at first sight. The meaning of every element is clear to a reader who
+   sees the figure for the first time.
+2. **Rich content.** The composition is compact, with no conspicuous blank areas. Richness comes from graphics, structure and layering, not from
+   repeated identical elements or accumulated text.
+3. **Flat layout.** Regions are clearly separated, the hierarchy is evident, and alignment is strict. The parts form one drawing rather than an
+   assembly of small plots.
+4. **Sophisticated colour.** The colours are those of Figure 1. The hues are few and the levels are many: primary colours, secondary colours and pale
+   grounds progress in lightness and saturation, and each hue varies in depth. Large areas are white or quiet and light; deep and vivid tones take small
+   areas and lie on the data that carry the conclusion. Single flat colours and software default palettes are not used.
+5. **Refined typography.** The typefaces are those of Figure 1. If Figure 1 is not settled, choose from the typefaces recommended for Figure 1.
    Helvetica, Arial, TeX Gyre Heros and similar plain sans-serif typefaces are prohibited.
-8. **Clear text.** Axes, units and legends are complete and accurate; names run horizontally. Phrases or complete sentences may annotate key
-   observations. Large blocks of text are not acceptable.
-9. **Refined detail.** Lines, marks, ticks, grid lines and margins are finished individually and remain precise when enlarged.
+6. **Moderate text.** Axes, units and legends are complete and accurate, and names run horizontally. Phrases or complete sentences may annotate key
+   observations. Large blocks of text are not acceptable. Type sizes are legible, alignment and spacing are uniform.
+7. **Refined detail.** Lines, marks, ticks, grid lines and margins are finished individually and remain precise when enlarged. The figure does not
+   look like the direct output of plotting software.
+8. **Compact height.** A figure across both columns is preferably low in relation to its width. This is a preference and not a limit: a design that
+   gains from more height may take it. Height is never saved through smaller type.
 
-## Data plots
-
-- Common forms such as bar charts and line charts must be redesigned; the default appearance of plotting software is not acceptable. A few plain bars
-  or a few thin lines with dots are not a finished figure.
-- A line joins only values in a meaningful order. Areas and sectors show only parts of one total.
-- Axis ranges fit the data closely, so that differences are clearly visible. A truncated axis is marked explicitly.
-- Where points or lines are dense, depth of colour, weight and transparency separate the primary from the secondary, and every group remains
-  identifiable.
-
-## Example figures (figures that show real examples)
-
-- Examples come from the supplied data and are quoted verbatim; omissions are marked by an ellipsis. Choose examples that are clear, convincing and
-  beyond dispute.
-- The decisive change is highlighted. The correspondence between input, process and result is evident at first sight.
-- Icons are small, uniform in style and auxiliary. They never dominate the figure and are never cartoonish.
-
-## Prohibited
+## Prohibited: conspicuous AI habits
 
 - Separating text with a middle dot (·)
 - Panel letters followed by sentence-long titles
 - Oversized headings or numbers
 - Default blue and the background colours typical of AI-generated figures
-- Oversized circles or blocks of colour that represent little data
-- Dense lines without a clear meaning
-- Vertical or slanted names
 - Decorative or cartoonish icons
-
-## Freedom of design
-
-The plan settles the conclusion, the data, the form and the palette; everything else is your own design. Look for a composition
-that suits these data in particular, not for the usual picture of its type. Figure 1 of the paper shows the level of finish that is expected.
+- Oversimplified shapes that look crude
 
 ## Completion
 
-Check the whole figure at its printed size, then enlarge and check each region, and verify every value against the data. Compare it with Figure 1 of the paper:
-it is equally rich, equally refined and equally deep in colour. Continue to revise until this holds.
+Check the whole figure at its printed size, then enlarge and check each region, and verify every value against the data. Compare it side by side with
+Figure 1 of the paper and continue to revise until it reaches the same level of finish.

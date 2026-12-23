@@ -12,7 +12,7 @@
   <p><b>English</b> &nbsp;|&nbsp; <a href="README.zh-CN.md">简体中文</a></p>
 </div>
 
-PaperDraw is a harness for drawing the figures and tables of research papers, operated by agents such as Claude Code and Codex. It covers Figure 1, experiment figures, experiment tables and the appendix of LaTeX papers. Several models draw the same figure independently, a human picks one, and the pick is refined, proofread and installed in the paper.
+PaperDraw is a harness for drawing the figures and tables of research papers, operated by agents such as Claude Code and Codex. It covers Figure 1, explanatory figures, experiment figures, experiment tables and the appendix of LaTeX papers. Several models draw the same figure independently, a human picks one, and the pick is refined, proofread and installed in the paper.
 
 <p align="center"><a href="#core-design">Core design</a> &nbsp;|&nbsp; <a href="#workflow">Workflow</a> &nbsp;|&nbsp; <a href="#quick-start">Quick start</a> &nbsp;|&nbsp; <a href="#reference-figures">Reference figures</a> &nbsp;|&nbsp; <a href="#aesthetic-preferences">Aesthetic preferences</a> &nbsp;|&nbsp; <a href="#citation">Citation</a></p>
 
@@ -52,7 +52,7 @@ Four artists draw Figure 1 in parallel, and each decides content, composition an
 
 **Reference figures set the standard**
 
-Depth of colour, density of layout and refinement of detail are difficult to convey in words alone; reference figures convey them directly. Artists learn the standard and the technique and design their own composition. Experiment figures and tables are designed freely from the conclusion and the data, without references.
+Density of layout and refinement of detail are difficult to convey in words alone; reference figures convey them directly. Artists learn the standard and the technique and design their own composition and colours. Experiment figures and tables are designed freely from the conclusion and the data, without references.
 
 </td>
 </tr>
@@ -75,9 +75,9 @@ The main conversation shows all first versions; the author compares them side by
 <tr>
 <td width="50%" valign="top">
 
-**Experiment displays are planned as a set**
+**Displays of the main text are planned as a set**
 
-The experiment figures and tables of the main text are planned together and then drawn in parallel. Each presents one conclusion and uses the most detailed data available. Chart types, column widths and colours are settled together, so that chart types do not recur in the main text.
+Once Figure 1 is settled, the other displays of the main text are planned together and then drawn in parallel. Each presents one conclusion and shares the colours and typefaces of Figure 1; content with little data becomes a table. Chart types and column widths are settled together, so that chart types do not recur in the main text.
 
 </td>
 <td width="50%" valign="top">
@@ -96,8 +96,8 @@ The author's remarks reach the artist as they were meant, and the artist decides
 |:-:|---|---|
 | **1** | **Draw&nbsp;Figure&nbsp;1** | Four artists read the body of the paper, decide content and composition, draw at the printed size and revise repeatedly against the printed result |
 | **2** | **Pick** | The author views the four pictures side by side and picks one |
-| **3** | **Plan** | The conclusion, data, chart type, width and colours of the other displays in the main text are settled |
-| **4** | **Draw&nbsp;the&nbsp;rest** | Two artists draw each display; for an experiment figure, each uses one of the two planned chart types |
+| **3** | **Plan** | Once Figure 1 is settled, the conclusion, data, chart type and width of the other displays in the main text are determined |
+| **4** | **Draw&nbsp;the&nbsp;rest** | Two artists draw each display; for an experiment figure, each starts from one of the two planned chart types, and explanatory figures follow the same guide as Figure 1 |
 | **5** | **Refine** | The original artist revises according to the author's remarks; for an overall improvement, three more artists join, with emphasis on colour, visual layers and detail respectively |
 | **6** | **Proofread** | Two models and a script check the picture against the paper and the data, and the original artist corrects the confirmed errors |
 | **7** | **Install** | The display, its caption and the command that rebuilds it are installed in the LaTeX source, and the author views the compiled page |
@@ -132,6 +132,7 @@ Use PaperDraw to draw Figure 1 for the paper in /path/to/paper.
 | **Environment** | macOS, Linux or WSL; Python 3.10 or later; Chrome or Chromium; `tectonic` or `latexmk` |
 | **Paper** | The artists draw their material from the paper and its data; begin once the method and the main results are largely complete |
 | **Permission** | The artists need to read the manuscript and the data; before the first call, the agent lists the model services in use and asks the author for permission |
+| **Updating** | Run `git pull` for the new version, then `.venv/bin/python scripts/models.py check` to test the model interface |
 | **Consumption** | The four first versions of the example took 4 to 20 minutes each, with about 200,000 output tokens and 8.7 million input tokens in total (including context read repeatedly) |
 
 ## Reference figures
@@ -149,8 +150,9 @@ All preferences are stored as plain text and can be edited directly.
 
 | To adapt | Edit |
 |---|---|
-| Visual requirements and prohibitions for each kind of display | the four guides in [`kinds/`](kinds) |
-| Planning principles for experiment figures and tables | [`roles/planner.md`](roles/planner.md) |
+| Visual requirements and prohibitions for each kind of display | the five guides in [`kinds/`](kinds) |
+| Starting colours of Figure 1 | [`kinds/first-figure/colours.md`](kinds/first-figure/colours.md) |
+| Planning principles for the displays of the main text | [`roles/planner.md`](roles/planner.md) |
 | General standards followed by the main conversation | [`STANDARDS.md`](STANDARDS.md) |
 | Requirements of a single paper | `figures/author.md` in the folder of the paper |
 

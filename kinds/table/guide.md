@@ -1,28 +1,22 @@
 # Experiment tables: instructions
 
-**Task.** Produce one table of the main text. A table is not a figure, but it is designed and finished with the same care: clear in structure, refined in
-detail and attractive on the page. Read the complete body of the paper in `paper/`, consult the appendix as needed, and present the comparison that
-`display-plan.md` assigns to this table. Every value comes from the supplied data. Values are not altered, estimated or invented.
+**Task.** Produce one table of the main text. Visual quality is the highest priority: the table is clear in structure, refined in detail and attractive on the
+page. Read the complete body of the paper in `paper/` and consult the appendix as needed. `display-plan.md` states the conclusion of this table, its data and
+the colour scheme of the paper's tables. Every value comes from the supplied data; values are not altered, estimated or invented.
 
-## Requirements
+## Visual requirements
 
-1. **Clear structure.** The arrangement of rows and columns serves the main comparison, and values to be compared stand next to each other. Header
-   levels and groups are explicit. Averages or totals are set apart from the other rows.
-2. **Substantial content.** The table gives the levels behind the result, for example groups, individual models, differences, intervals and totals.
-   Columns are only as far apart as their content requires; wide empty gaps are not acceptable.
-3. **Designed grounds.** A tinted header, pale bands for alternating rows or for groups, and a tinted row for the total structure the table. Black text on
-   white with nothing but rules does not meet the standard of the main text.
-4. **Purposeful colour.** One or two colours from the palette of the paper carry the comparison: shading by the size of a difference, colour for the
-   essential values, grey for values that carry no information. Header, bands and emphasis belong to one harmonious range.
-5. **Small graphics in cells.** Where they make a comparison visible at once, one column may hold slim bars, shares or ranges, aligned with their rows
-   and drawn in the palette of the paper. They accompany the values and do not replace them.
-6. **Plain typography.** The table uses the typeface of the paper's body text. Display typefaces are not introduced. Bold, italic and small capitals
-   mark the hierarchy, and the type size is uniform throughout the table.
-7. **Simple rules.** Horizontal rules separate the parts; vertical rules are not used. The top and bottom rules are heavier, the inner ones thinner.
-8. **Consistent numbers.** Values of one kind are aligned and have the same number of decimals; units stand in the header. The best result is bold;
-   the second best, where it needs to be marked, is underlined.
-9. **Strict layout.** Column widths and row spacing are even, and the table fits the width of the page layout. If the content is too wide, change the
-   structure; do not scale down the whole table.
+1. **Clear structure.** The arrangement of rows and columns serves the main comparison, and values to be compared stand next to each other. Groups, averages and
+   totals are recognizable at first sight.
+2. **Compact composition.** Each column is as wide as its content requires, the spacing is uniform, and there are no conspicuous blank areas. The table fits the
+   width of the page layout without being scaled down.
+3. **Sophisticated colour.** All tables of the paper share one colour scheme. Header, groups and totals stand on quiet, light grounds that progress in lightness,
+   and the accent lies on the values that carry the conclusion. Default colours are not used, and black text with rules alone is too plain for the main text.
+4. **Plain typography.** The typeface is that of the paper's body text. Bold, italic and small capitals mark the hierarchy, and the type size is uniform.
+5. **Consistent numbers.** Values of one kind are aligned and have the same number of decimals; units stand in the header. The best result is bold; the second
+   best, where it needs to be marked, is underlined.
+6. **Refined detail.** Rules, row spacing, alignment and margins are finished individually and remain precise when enlarged. Horizontal rules separate the parts;
+   vertical rules are not used.
 
 ## Prohibited
 
@@ -34,5 +28,5 @@ detail and attractive on the page. Read the complete body of the paper in `paper
 
 ## Completion
 
-Confirm that the main comparison is found within seconds, that the table looks designed and not merely typeset, and that it belongs to the same paper as its
-figures. Verify every value against the data.
+Check the whole table at its printed size, then enlarge and check each region, and verify every value against the data. Continue to revise until the main
+comparison is found at first sight and the table is as finished as the figures of the paper.

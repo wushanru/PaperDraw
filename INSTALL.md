@@ -52,7 +52,7 @@ turn(text, folder, system=None, session=None, images=(), read=(), write=(), comm
 | `session` | continue this conversation; without it a new one begins |
 | `images` | pictures the model must see |
 | `read`, `write` | folders and files it may read and folders it may write; without `write` it only reads |
-| `commands` | beginnings of the commands it may run |
+| `commands` | beginnings of the commands it may run; for an artist this is Python, with which it prints its picture and runs scripts of its own |
 | `helper` | a helper reads the whole disk and runs any command; it writes only to `write` |
 | `log` | a file for the raw output |
 
@@ -68,7 +68,7 @@ a session in a file.
 .venv/bin/python scripts/models.py check
 ```
 
-Every installed family must show `yes` throughout: it writes a file, sees a picture, continues a conversation and, if `PRINTS` is set, prints a page. If `prints` fails because its sandbox starts no browser, set `PRINTS = False`; a printer outside
+Every installed family must show `yes` throughout: it starts inside a repository with an `AGENTS.md`, writes a file, sees a picture, continues a conversation and, if `PRINTS` is set, prints a page and runs a script of its own. If `prints` fails because its sandbox starts no browser, set `PRINTS = False`; a printer outside
 then watches its folder. Do not go on while anything else says `NO`.
 
 ## 4. Reference figures

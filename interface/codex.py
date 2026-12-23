@@ -15,14 +15,15 @@ PLACES = 4             # conversations at the same time; short calls for illustr
 
 
 def permissions(read, write):
-    """An artist or proofreader sees its folder, the paths named here and Python, nothing else of the disk."""
+    """An artist or proofreader sees its folder, the paths named here and Python, nothing else of the disk. An AGENTS.md above its folder
+    is not loaded: it lies outside, and the start would fail on it."""
     python = pathlib.Path(sys.executable)
     paths = [python.parents[1], python.resolve().parents[1], *read]
     if write:
         paths.append(pathlib.Path(HOME) / "generated_images")
     rules = ['":minimal"="read"', f'":project_roots"={{"."="{"write" if write else "read"}"}}']
     rules += [f'{json.dumps(p)}="read"' for p in dict.fromkeys(str(pathlib.Path(p).absolute()) for p in paths)]
-    return ["-c", 'default_permissions="artist"', "-c", "permissions.artist.filesystem={" + ",".join(rules) + "}"]
+    return ["-c", "project_doc_max_bytes=0", "-c", 'default_permissions="artist"', "-c", "permissions.artist.filesystem={" + ",".join(rules) + "}"]
 
 
 def turn(text, folder, system=None, session=None, images=(), read=(), write=(), commands=(), helper=False, effort="high", timeout=2700, log=None):

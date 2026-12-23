@@ -12,6 +12,7 @@ import argparse
 import fcntl
 import json
 import pathlib
+import random
 import re
 import shutil
 import string
@@ -36,11 +37,12 @@ HEIGHT = {True: "The height is your decision.",
           False: "This height is a proposal. Aim for it or less, and take more where the composition gains from it."}
 EMPHASES = ["colour: depth, contrast and harmony of the whole range",
             "structure and visual layers: what stands out, what recedes, how the parts are grouped",
-            "density and fine detail: further levels of the same data, no empty areas, every mark finished"]
-SCHEMES = ["warm earth tones with a deep red or wine accent", "cool greens and blues with one warm accent",
-           "plum, violet and rose with a light neutral ground", "near-black ink and warm grey with one strong accent"]
+            "fine detail: lines, marks, lettering, spacing and margins, each finished individually"]
+COLOURS = HARNESS / "kinds" / "first-figure" / "colours.md"
+REFERENCED = ("first-figure", "explanatory")             # the kinds whose artists each receive a main reference
 PLOT = " A plot may instead be a Python script, picture.py, that writes picture.pdf at that width, with matplotlib and optionally the kit {kit} (notes: {notes})."
-SEE = {True: "Print it with `{py} {pr} {source}` and inspect picture.png, which has three times the printed size.",
+SEE = {True: "Print it with `{py} {pr} {source}` and inspect picture.png, which has three times the printed size. Your shell runs single commands that begin with `{py}` and nothing else: "
+             "this one and scripts of your own, `{py} NAME.py`, for instance to read the records. `cd`, pipes, redirection and other programs are refused; your folder is the working directory.",
        False: "A printer outside your folder watches {source} and updates picture.pdf and picture.png about ten seconds after you save it; print.log appears if it cannot be printed. Inspect picture.png, which has three times the printed size."}
 RUN = " Print a script with `{py} {pr} picture.py`."
 ILLUSTRATE = {False: "If the figure needs an illustration, run `{py} {dr} NAME.png \"what is seen\"` (about 45 seconds, longer while others wait; give the command a timeout of 600000 ms; `--like EARLIER.png` keeps a character or style) and place the PNG with an <img>.",
@@ -57,10 +59,13 @@ def part(name, heading=None, **fill):
 
 def settings(studio):
     studio = pathlib.Path(studio).resolve(); conf = json.loads((studio / "studio.json").read_text())
-    conf["table"] = conf["kind"] == "table"
+    conf["table"], conf["plot"] = conf["kind"] == "table", conf["kind"] == "experiment"
     conf["whole"] = conf["kind"] != "first-figure"       # only Figure 1 is drawn without the appendix
     kinds = HARNESS / "kinds"; kind = "appendix" if conf.get("appendix") else conf["kind"]
-    conf["guide"], conf["pool"] = kinds / kind / "guide.md", kinds / kind / "pool"
+    conf["guide"], conf["pool"] = (kinds / kind / "guide.md").read_text().strip(), kinds / kind / "pool"
+    if kind == "explanatory":                            # it shares the requirements and the references of Figure 1
+        conf["guide"] += "\n\n## " + (kinds / "first-figure" / "guide.md").read_text().strip().split("\n\n## ", 1)[1]
+        conf["pool"] = kinds / "first-figure" / "pool"
     for k in ("manuscript", "fonts", "look"):
         if conf.get(k):
             conf[k] = (studio / conf[k]).resolve()
@@ -69,6 +74,7 @@ def settings(studio):
     conf["records"] = [(studio / p).resolve() for p in records]
     conf["size"] = f"{conf['width']} pt ({conf['width'] / 28.35:.0f} cm) wide"
     home = next((p for p in studio.parents if p.name == "figures"), studio.parent)
+    conf["words"] = [p for p in dict.fromkeys((home / "author.md", studio / "author.md")) if p.exists()]       # on the whole paper, on this display
     plan = home / "display-plan.md"
     conf["plan"] = plan if conf["whole"] and not conf.get("appendix") and plan.exists() else None
     return studio, conf
@@ -113,7 +119,7 @@ def caption(folder, override=None):
 
 def picture_files(folder):
     for p in folder.iterdir():
-        if p.name in ("session", "family", "reference", "print.log", "look.png", "display-plan.md", "given", "paper", "records", "pool", "states", "scratch", "__pycache__", "before.png"):
+        if p.name in ("session", "family", "reference", "scheme", "print.log", "look.png", "display-plan.md", "given", "paper", "records", "pool", "states", "scratch", "__pycache__", "before.png"):
             continue
         if not re.fullmatch(r"(?:letter|note)-\d+\.md|run-\d+\.log", p.name):
             yield p
@@ -129,14 +135,29 @@ def copy_picture(source, to, replace=False):
         shutil.copytree(p, to / p.name) if p.is_dir() else shutil.copy2(p, to / p.name)
 
 
-def print_picture(f, force=False):
+def page_of(f):
+    """The page or table that the harness prints, or nothing. A script prints itself."""
     page = f / ("picture.tex" if (f / "picture.tex").exists() else "picture.html")
-    if not page.exists() or (f / "picture.py").exists():
-        return
+    return page if page.exists() and not (f / "picture.py").exists() else None
+
+
+def unprinted(f, named=False):
+    """The page whose print is missing or older than its sources, or nothing. With named, only the page and the files it names count."""
+    page = page_of(f)
+    if not page:
+        return None
     png = f / "picture.png"
     sources = (q for p in picture_files(f) for q in (p.rglob("*") if p.is_dir() else [p])
                if q.is_file() and q not in (png, f / "picture.pdf", f / "caption.tex", f / "plan.md"))
-    if force or not png.exists() or any(p.stat().st_mtime_ns > png.stat().st_mtime_ns for p in sources):
+    if named:
+        text = page.read_text(errors="replace")
+        sources = (q for q in sources if q == page or q.name in text)
+    return page if not png.exists() or any(p.stat().st_mtime_ns > png.stat().st_mtime_ns for p in sources) else None
+
+
+def print_picture(f, force=False):
+    page = page_of(f) if force else unprinted(f)
+    if page:
         r = subprocess.run([models.PYTHON, str(PRINT), str(page)], capture_output=True, text=True)
         if r.returncode:
             raise RuntimeError(f"{page.name} cannot be printed: {(r.stderr or r.stdout)[-1500:]}")
@@ -173,31 +194,43 @@ def typefaces(conf):
     if conf["table"]:
         return ""
     fonts = conf.get("fonts")
-    plot = conf["kind"] != "first-figure"
     names = conf.get("typefaces")
     if names:
         text = "Typefaces of this paper: " + ", ".join(names) + ". Use no other."
     else:
         names = printpage.faces(printpage.FONTS)[1]
         text = "Available typefaces: " + ", ".join([*names, *(["Avenir (CSS family Avenir-Heavy for headings)", "Optima", "Times New Roman"] if sys.platform == "darwin" else [])]) + ". A web page names them in CSS."
-    if plot:
+    if conf["plot"]:
         text += f" Font files for Python: {printpage.FONTS}" + (f", {fonts}" if fonts else "") + "."
     return text
 
 
-def main_references(studio, conf, count):
-    """A main reference for each new artist: those used least in this studio, in the order of the guide's table."""
-    guide = conf["guide"].read_text()
-    pool = sorted((p.name for p in conf["pool"].glob("*.png")), key=lambda n: (guide.find(n) if n in guide else len(guide), n))
-    if not pool:
-        sys.exit(f"Put at least one reference figure into {conf['pool']}.")
-    used = [p.read_text().strip() for p in studio.glob("*/reference")]
+def least_used(studio, name, items, count):
+    """One item for each new artist: those that the artists of this studio have used least, in the given order."""
+    used = [p.read_text().strip() for p in studio.glob(f"*/{name}")]
     for _ in range(count):
-        used.append(min(pool, key=used.count))
+        used.append(min(items, key=used.count))
     return used[len(used) - count:]
 
 
-def opening(studio, conf, f, family, source, keep, choice, colours=False):
+def main_references(studio, conf, count):
+    guide = conf["guide"]
+    pool = sorted((p.name for p in conf["pool"].glob("*.png")), key=lambda n: (guide.find(n) if n in guide else len(guide), n))
+    if not pool:
+        sys.exit(f"Put at least one reference figure into {conf['pool']}.")
+    return least_used(studio, "reference", pool, count)
+
+
+def schemes(studio, count):
+    """Starting colours that the artists of this studio have not used yet. The order within each group of the list is random."""
+    groups = [re.findall(r"^- (.+)$", block, re.M) for block in COLOURS.read_text().split("\n\n")]
+    items = [s.strip() for g in groups for s in random.sample(g, len(g))]
+    if not items:
+        sys.exit(f"Put at least one line of starting colours into {COLOURS}.")
+    return least_used(studio, "scheme", items, count)
+
+
+def opening(studio, conf, f, family, source, keep, choice, scheme=None):
     if conf["table"]:
         notes = (HARNESS / "references/tables.md").read_text()
         draw = "Write picture.tex as the table body in the paper, without float, caption or label. Read these notes.\n\n" + notes
@@ -206,37 +239,44 @@ def opening(studio, conf, f, family, source, keep, choice, colours=False):
     else:
         fill = dict(source="picture.html", w=conf["width"], h=conf.get("height", round(conf["width"] * 0.65)), py=models.PYTHON, pr=PRINT, dr=DRAW,
                     kit=KIT, notes=HARNESS / "references" / "plots.md", height=HEIGHT[conf["kind"] == "first-figure"])
-        plot = conf["kind"] != "first-figure"
+        plot = conf["plot"]
         draw, see = (PAGE + PLOT * plot).format(**fill), (SEE[models.FAMILIES[family].PRINTS] + RUN * plot).format(**fill)
         own = models.FAMILIES[family].IMAGES; none = not any(m.IMAGES for m in models.FAMILIES.values())
         illustrate = "" if conf.get("appendix") else "If the figure needs an illustration, draw it as SVG." if none else ILLUSTRATE[own].format(**fill)
-    if source and pathlib.Path(source).resolve().is_relative_to(studio) and pathlib.Path(source).name.isdigit():
-        number = pathlib.Path(source).name
-        task = part("artist", "Colours", number=number, scheme=choice or SCHEMES[0]) if colours else part("artist", "Take over", number=number)
-        if choice and not colours:
+    own = bool(source) and pathlib.Path(source).resolve().is_relative_to(studio) and pathlib.Path(source).name.isdigit()       # a picture of this studio
+    if own or source and scheme:
+        picture = f"picture {pathlib.Path(source).name}" if own else "the existing picture"
+        task = part("artist", "Colours", picture=picture, scheme=scheme) if scheme else part("artist", "Take over", picture=picture)
+        if choice:
             task += "\n\n" + part("artist", "Emphasis", emphasis=choice)
     elif source:
         (f / "plan.md").unlink(missing_ok=True)
         task = part("artist", "Carry on", keep=keep or "its colours, its lettering and the way its parts are drawn")
-    elif conf["kind"] == "first-figure":
-        choice = choice or main_references(studio, conf, 1)[0]
-        (f / "reference").write_text(choice + "\n")
-        task = part("artist", "First figure", reference=choice)
     elif conf.get("appendix"):
         task = part("artist", "Appendix")
+    elif conf["kind"] in REFERENCED:
+        choice = choice or main_references(studio, conf, 1)[0]
+        (f / "reference").write_text(choice + "\n")
+        if conf["kind"] == "first-figure":
+            scheme = scheme or schemes(studio, 1)[0]
+            task = part("artist", "First figure", reference=choice, scheme=scheme)
+        else:
+            task = part("artist", "Explanatory", reference=choice)
     else:
         task = part("artist", "Table" if conf["table"] else "Experiment", form=choice or "first")
+    if scheme:
+        (f / "scheme").write_text(scheme + "\n")
     role = part("artist", folder=f, task=task, draw=draw, see=see, illustrate=illustrate, typefaces=typefaces(conf), minimum=f"{MIN_TYPE:g}")
     text = [f"You draw {conf['what']}, {conf['size']}.", inventory(f, conf["notes"])]
     if conf.get("look"):
-        text.append("look.png is the Figure 1 chosen for this paper. Match its typography and level of finish. Every colour keeps the meaning it has there.")
-    text.append(conf["guide"].read_text().strip())
-    if (studio / "author.md").exists():
-        text.append("# The author's words on this display\n\nThey take precedence over everything above.\n\n" + (studio / "author.md").read_text().strip())
+        text.append("look.png is the Figure 1 chosen for this paper. Match its typography and level of finish. What appears in both figures keeps its colour.")
+    text.append(conf["guide"])
+    if conf["words"]:
+        text.append("# The author's words\n\nThey take precedence over everything above.\n\n" + "\n\n".join(p.read_text().strip() for p in conf["words"]))
     return role, "\n\n".join(text)
 
 
-def work(studio, name, do, family=None, files=(), source=None, back=None, effort="high", choice=None, colours=False):
+def work(studio, name, do, family=None, files=(), source=None, back=None, effort="high", choice=None, scheme=None):
     """Run one turn of the artist's conversation. If its family fails, the other one takes the work over."""
     studio, conf = settings(studio); f = studio / name
     if do == "begin":
@@ -256,7 +296,7 @@ def work(studio, name, do, family=None, files=(), source=None, back=None, effort
         n = len(list(f.glob("note-*.md"))) + 1
         (f / f"letter-{n}.md").write_text((role + "\n\n---\n\n" if role else "") + text + "\n")
         read = [KIT, HERE, HARNESS / "fonts", HARNESS / "references"] + ([conf["fonts"]] if conf.get("fonts") else [])
-        options = dict(system=role, session=session, read=read, write=[f], commands=[f"{models.PYTHON} {PRINT}", f"{models.PYTHON} {DRAW}"], effort=effort, log=f / f"run-{n}.log")
+        options = dict(system=role, session=session, read=read, write=[f], commands=[models.PYTHON], effort=effort, log=f / f"run-{n}.log")
         if models.FAMILIES[family].PRINTS:
             r = models.turn(family, text, f, **options)
         else:
@@ -273,13 +313,22 @@ def work(studio, name, do, family=None, files=(), source=None, back=None, effort
         r = turn(family, role, text, session)
         if do == "propose":
             return r
+        watched = not models.FAMILIES[family].PRINTS          # a printer has followed every save
+        shown = watched
         for left in (2, 1, 0):
-            lack = incomplete(conf, f, force=not models.FAMILIES[family].PRINTS)
-            if not lack:
+            unseen = not shown and unprinted(f, named=True) is not None      # the artist never printed its last source
+            lack = incomplete(conf, f, force=watched)
+            if not lack and not unseen:
                 break
-            if not left:
+            if lack and not left:
                 raise RuntimeError(lack)
-            r = turn(family, None, f"The picture is not finished. {lack} Correct this and finish the picture.", r["session"])
+            shown = shown or not lack
+            r = turn(family, None, f"The picture is not finished. {lack} Correct this and finish the picture." if lack else
+                     "picture.png now shows your latest source; it was printed for you. Look at it closely, correct what you find and finish the picture. Then reply as before.", r["session"])
+        else:
+            lack = incomplete(conf, f, force=watched)
+            if lack:
+                raise RuntimeError(lack)
         r["state"] = len(list(f.glob("note-*.md")))
         copy_picture(f, f / "states" / str(r["state"]))
         return r
@@ -289,7 +338,7 @@ def work(studio, name, do, family=None, files=(), source=None, back=None, effort
             shutil.rmtree(p) if p.is_dir() else p.unlink()
         if source:
             copy_picture(source, f)
-        return finish(family, *opening(studio, conf, f, family, source, keep, choice, colours))
+        return finish(family, *opening(studio, conf, f, family, source, keep, choice, scheme))
 
     try:
         return start(family) if do == "begin" else finish(family, None, task, session)

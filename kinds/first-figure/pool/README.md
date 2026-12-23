@@ -1,6 +1,6 @@
 # Reference figures for Figure 1
 
-A reference figure shows the artists the level to be reached: depth of colour, density of layout, refinement of detail. One is supplied. Replace it or add others freely; three or four figures in different styles give more varied
+A reference figure shows the artists the level to be reached in content, layout, typography and detail. Its colours are not adopted; the starting colours stand in [`../colours.md`](../colours.md). One is supplied. Replace it or add others freely; three or four figures in different styles give more varied
 first versions, because the script assigns them to the artists in turn.
 
 To add a figure:
